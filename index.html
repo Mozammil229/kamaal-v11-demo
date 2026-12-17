@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kamaal Patcher — New v11</title><link rel="stylesheet" href="css/controls.css"><link rel="stylesheet" href="css/design.css"></head>
+<body>
+<div class="bg"><video id="bgVideo" muted loop playsinline autoplay poster="media/bg-eye.jpg"></video><div class="shade"></div></div>
+<header class="island"><div class="brand"><span class="mark">K</span><div><b>Kamaal</b><small>Patch • Play • Enjoy</small></div></div><span class="credits" id="creditsPill">— credits</span></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">NEW v11 • LIQUID GLASS</p><h1>Video patch,<br>smart aur saaf.</h1><p>Select karein, method choose karein, patch banayen.</p>
+<div class="stats"><div class="stat"><b>1</b><small>credit / patch</small></div><div class="stat"><b>100 MB</b><small>free tak</small></div><div class="stat"><b>7</b><small>methods</small></div></div>
+<label class="picker">Background <select id="bgSelect"><option value="eye">Aankh (laal)</option><option value="purple">Aankh (jamni)</option><option value="anime">Anime</option><option value="water">Water (video band)</option></select></label></section>
+
+<section class="sheet" id="authSheet"><div class="tabs"><button id="tabIn" class="active">Sign In</button><button id="tabUp">Create Account</button></div>
+<form id="authForm"><div class="field hidden" id="nameField"><label>Name</label><input id="name" autocomplete="name" placeholder="Aap ka naam"></div>
+<div class="field"><label>Username</label><input id="username" autocomplete="username" required placeholder="username"></div>
+<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Kam az kam 6 harf"></div>
+<button class="primary" id="authBtn">Sign In</button><p class="note" id="authNote">1 credit per successful patch. Balance hamesha asal.</p></form></section>
+
+<section class="sheet hidden" id="appSheet">
+<div class="view" data-view="patch"><h2>Patch</h2><label class="filebox" id="fileBox"><input type="file" id="file" accept="video/mp4,video/quicktime" hidden><b id="fileName">Video select karein</b><small>MP4 ya MOV • Free • 100 MB tak</small></label>
+<div class="row" id="methods"></div><div class="row"><button class="chip active">Original quality</button><button class="chip">1080p</button><button class="chip">720p</button></div>
+<button class="primary" id="patchBtn" disabled>Patch check karein</button><p class="note" id="patchNote">Login ke baad credits server se check honge.</p></div>
+<div class="view hidden" data-view="guide"><h2>Guide</h2><div class="card"><b>1. Video select</b><p>Apni video chunein.</p></div><div class="card"><b>2. Method choose</b><p>Kammal Method 1–6 ya iOS Method 1.</p></div><div class="card"><b>3. Patch banayen</b><p>Ready for TikTok + social media.</p></div></div>
+<div class="view hidden" data-view="profile"><h2>Profile</h2><div class="card"><b id="profileName">—</b><p id="profileMeta">—</p></div><button class="ghost" id="logoutBtn">Logout</button></div>
+</section>
+</main>
+<nav class="dock"><button data-nav="patch" class="active">Patch</button><button data-nav="guide">Guide</button><button data-nav="profile">Profile</button></nav>
+<div class="toast hidden" id="toast"></div>
+<script type="module" src="js/app.js"></script></body></html>

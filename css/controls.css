@@ -1,0 +1,230 @@
+/* Bilal liquid-glass controls v11 */
+:root{
+  --glass-hi:rgba(255,255,255,.62);
+  --glass-lo:rgba(255,255,255,.16);
+  --glass-edge:rgba(255,255,255,.78);
+  --glass-shadow:rgba(15,23,42,.20);
+  --ink:#0f172a;
+  --ink-soft:#475569;
+  --blue:#0a84ff;
+  --blue-deep:#0066d6;
+  --ring:rgba(10,132,255,.45);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+
+.tabs button,
+.field input,
+.primary,
+.ghost,
+.picker select,
+.dock button,
+.chip,
+.filebox,
+.island nav button{
+  box-sizing:border-box;
+  position:relative;
+  min-height:52px;
+  padding:0 20px;
+  font:inherit;
+  font-weight:600;
+  font-size:15px;
+  line-height:1.3;
+  color:var(--ink);
+  background:linear-gradient(160deg,var(--glass-hi),var(--glass-lo));
+  border:1px solid var(--glass-edge);
+  border-radius:999px;
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 8px 24px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.28);
+  cursor:pointer;
+  transition:transform .28s var(--spring),box-shadow .28s var(--spring),background .2s ease,border-color .2s ease,color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+.tabs button::before,
+.primary::before,
+.ghost::before,
+.chip::before,
+.dock button::before,
+.island nav button::before{
+  content:"";
+  position:absolute;
+  top:2px;left:10%;right:10%;
+  height:46%;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));
+  pointer-events:none;
+}
+
+.tabs button:hover,.primary:hover,.ghost:hover,.chip:hover,.dock button:hover,.island nav button:hover,.field input:hover,.picker select:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3);
+}
+.tabs button:active,.primary:active,.ghost:active,.chip:active,.dock button:active,.island nav button:active,.field input:active,.picker select:active{
+  transform:scale(.96);
+  box-shadow:0 4px 12px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.tabs button:focus-visible,.primary:focus-visible,.ghost:focus-visible,.chip:focus-visible,.dock button:focus-visible,.island nav button:focus-visible,.field input:focus-visible,.picker select:focus-visible,.filebox:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 4px var(--ring),0 8px 24px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.primary{
+  color:#fff;
+  background:linear-gradient(160deg,#3ba0ff,var(--blue) 45%,var(--blue-deep));
+  border-color:rgba(255,255,255,.35);
+  text-shadow:0 1px 2px rgba(0,40,90,.35);
+}
+.primary:hover{
+  box-shadow:0 14px 32px rgba(10,132,255,.42),inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+.ghost{
+  background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
+  color:var(--ink-soft);
+}
+
+.field input{
+  width:100%;
+  padding:0 18px;
+  font-weight:500;
+  cursor:text;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.3));
+}
+.field input::placeholder{color:#64748b;}
+
+.picker select{
+  width:100%;
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:44px;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.3)),linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);
+  background-position:0 0,calc(100% - 22px) 50%,calc(100% - 16px) 50%;
+  background-size:100% 100%,6px 6px,6px 6px;
+  background-repeat:no-repeat;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  padding:6px;
+  border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.12));
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px var(--glass-shadow);
+}
+.tabs button{
+  flex:1;
+  min-height:52px;
+  padding:0 12px;
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.tabs button:hover{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.35);
+  box-shadow:none;
+}
+.tabs button[aria-pressed="true"]{
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 #fff;
+}
+
+.dock{
+  display:flex;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.14));
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 16px 40px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.dock button{
+  min-height:52px;
+  padding:0 18px;
+}
+.dock button[aria-current="true"],.dock button[aria-pressed="true"]{
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 8px 20px rgba(15,23,42,.25),inset 0 1px 0 #fff;
+}
+
+.chip{
+  min-height:52px;
+  padding:0 16px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.chip[aria-pressed="true"]{
+  background:#fff;
+  color:var(--blue-deep);
+  box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 #fff;
+}
+
+.filebox{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:120px;
+  padding:20px;
+  border-style:dashed;
+  border-width:2px;
+  border-color:rgba(255,255,255,.9);
+  background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.12));
+  text-align:center;
+}
+.filebox:hover{
+  transform:translateY(-2px);
+  border-color:var(--blue);
+  box-shadow:0 14px 32px var(--glass-shadow),0 0 0 4px rgba(10,132,255,.18);
+}
+.filebox:active{
+  transform:scale(.98);
+}
+
+.island{
+  display:flex;
+  gap:6px;
+  padding:6px;
+  border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.14));
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 12px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.island nav{
+  display:flex;
+  gap:6px;
+}
+.island nav button{
+  min-height:52px;
+  padding:0 16px;
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.island nav button[aria-current="true"],.island nav button[aria-pressed="true"]{
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 6px 16px rgba(15,23,42,.22),inset 0 1px 0 #fff;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tabs button,.field input,.primary,.ghost,.picker select,.dock button,.chip,.filebox,.island nav button{
+    transition:none;
+  }
+}
